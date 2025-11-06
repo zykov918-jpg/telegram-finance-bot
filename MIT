@@ -1,0 +1,26 @@
+
+## 5. Обновляем config.py для продакшена
+
+**config.py** (обновленная версия):
+```python
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
+
+class Config:
+    BOT_TOKEN = os.getenv("BOT_TOKEN")
+    DATABASE_URL = os.getenv("DATABASE_URL", "sqlite+aiosqlite:///./finance_bot.db")
+    ADMIN_IDS = [int(x.strip()) for x in os.getenv("ADMIN_IDS", "").split(",") if x.strip()]
+    
+    # Настройки для продакшена
+    WEBHOOK_URL = os.getenv("WEBHOOK_URL", "")
+    WEBHOOK_PATH = f"/webhook/{BOT_TOKEN}" if BOT_TOKEN else ""
+    
+    # Настройки модулей
+    TIMEZONE = "Europe/Moscow"
+    
+    # Настройки логирования
+    LOG_LEVEL = os.getenv("LOG_LEVEL", "INFO")
+
+config = Config()
